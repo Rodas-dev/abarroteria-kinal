@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/dashboard-view.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.DashboardController">
+
+   <children>
+
+      <GridPane layoutX="1.0" prefHeight="400.0" prefWidth="600.0">
+
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="195.0" minWidth="10.0" prefWidth="88.0" />
+
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="576.0" minWidth="10.0" prefWidth="512.0" />
+         </columnConstraints>
+
+         <rowConstraints>
+            <RowConstraints maxHeight="128.0" minHeight="0.0" prefHeight="24.0" vgrow="SOMETIMES" />
+
+            <RowConstraints maxHeight="367.0" minHeight="10.0" prefHeight="363.0" vgrow="SOMETIMES" />
+
+            <RowConstraints maxHeight="75.0" minHeight="0.0" prefHeight="11.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+
+         <children>
+
+            <!-- TABLA DE PRODUCTOS -->
+            <TableView fx:id="tableProducto" prefHeight="331.0" prefWidth="385.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+
+               <columns>
+
+                  <!-- ID -->
+                  <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
+
+                  <!-- NOMBRE -->
+                  <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="155.0" text="nombre" />
+
+                  <!-- PRECIO -->
+                  <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="154.0" text="precio" />
+
+                  <!-- STOCK -->
+                  <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="138.0" text="stock" />
+
+               </columns>
+
+            </TableView>
+
+
+            <!-- PANEL IZQUIERDO -->
+            <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+
+               <children>
+
+                  <Label layoutX="5.0" layoutY="5.0" text="Bienvenido!">
+
+                     <font>
+                        <Font name="Cambria Math" size="15.0" />
+                     </font>
+
+                  </Label>
+
+
+                  <Button layoutX="14.0" layoutY="325.0" mnemonicParsing="false" styleClass="btn-delete" stylesheets="@../css/button-style.css" text="Eliminar" textAlignment="CENTER" textFill="#f5f5f5" />
+
+               </children>
+
+            </Pane>
+
+         </children>
+
+      </GridPane>
+
+   </children>
+
+</AnchorPane>
