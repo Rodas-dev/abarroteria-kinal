@@ -9,6 +9,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
 import main.java.com.ingsf.abarroteria.controller.DashboardController;
 import main.java.com.ingsf.abarroteria.controller.LoginController;
+import main.java.com.ingsf.abarroteria.controller.RegisterController;
 import main.java.com.ingsf.abarroteria.repository.AuthRepository;
 import main.java.com.ingsf.abarroteria.repository.ProductoRepository;
 import main.java.com.ingsf.abarroteria.service.AuthService;
@@ -110,4 +111,31 @@ public class SceneManager {
 
         alert.showAndWait();
     }
+    public void showRegisterView() throws IOException {
+    FXMLLoader loader = new FXMLLoader(
+            getClass().getResource(
+                    FXML_PATH + "register-view.fxml"
+            )
+    );
+    loader.setControllerFactory(clazz -> {
+        if (clazz == RegisterController.class) {
+            AuthRepository authRepository = new AuthRepository();
+            AuthService authService = new AuthService(authRepository);
+            return new RegisterController(authService, this);
+        }
+        try {
+            return clazz.getDeclaredConstructor().newInstance();
+        } catch (Exception e) {
+            throw new RuntimeException(
+                    "Error al crear el constructor: " + e.getMessage()
+            );
+        }
+    });
+    Parent root = loader.load();
+    Scene scene = new Scene(root, 600, 600);
+    stage.setScene(scene);
+    stage.centerOnScreen();
+    stage.show();
+    stage.setResizable(false);
+}
 }

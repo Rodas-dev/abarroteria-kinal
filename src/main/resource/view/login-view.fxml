@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="416.0" prefWidth="625.0" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.LoginController">
+<AnchorPane id="AnchorPane" prefHeight="416.0" prefWidth="625.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.LoginController">
 
     <children>
 
@@ -78,7 +78,7 @@
 
 
                         <!-- BOTÓN REGISTRARSE -->
-                        <Button layoutX="18.0" layoutY="331.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="200.0" styleClass="btn-secundary" stylesheets="@../css/button-style.css" text="Registrarte">
+                        <Button fx:id="btnRegistrar" layoutX="18.0" layoutY="331.0" mnemonicParsing="false" onAction="#handleIrARegistro" prefHeight="31.0" prefWidth="200.0" styleClass="btn-secundary" stylesheets="@../css/button-style.css" text="Registrarte">
 
                             <font>
                                 <Font size="15.0" />

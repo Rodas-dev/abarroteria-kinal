@@ -45,4 +45,22 @@ public class LoginController implements Initializable {
             );
         }
     }
+    @FXML
+private Button btnRegistrar;
+
+@FXML
+public void handleIrARegistro() {
+    try {
+        sceneManager.showRegisterView();
+    } catch (Exception e) {
+        e.printStackTrace();
+        sceneManager.showAlertlnfo(
+                "Error",
+                "Error al abrir el registro",
+                "No fue posible cargar la pantalla de registro.\n\n" + e.getMessage(),
+                javafx.scene.control.Alert.AlertType.ERROR
+        );
+    }
+}
+
 }
