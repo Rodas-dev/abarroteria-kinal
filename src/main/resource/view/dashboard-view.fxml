@@ -54,13 +54,16 @@
                         <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
       
                                                                                                       <!-- NOMBRE -->
-                        <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="155.0" text="nombre" />
+                        <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="130.0" text="nombre" />
       
                                                                                                       <!-- PRECIO -->
-                        <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="154.0" text="precio" />
+                        <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="100.0" text="precio" />
       
                                                                                                       <!-- STOCK -->
-                        <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="138.0" text="stock" />
+                        <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="80.0" text="stock" />
+
+                                                                                                      <!-- DESCRIPCION -->
+                        <TableColumn fx:id="tableColumnDescripcion" minWidth="0.0" prefWidth="160.0" text="descripción" />
       
                                                                                                    </columns>
       
@@ -91,3 +94,4 @@
    </children>
 
 </AnchorPane>
+
