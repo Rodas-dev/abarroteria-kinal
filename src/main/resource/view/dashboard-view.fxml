@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -44,37 +45,37 @@
                         <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20200413.png" />
                      </image>
                   </ImageView>
-      
-                                                                                                <!-- TABLA DE PRODUCTOS -->
+  
+                                                                                                      <!-- TABLA DE PRODUCTOS -->
                   <TableView fx:id="tableProducto" layoutX="3.0" layoutY="89.0" prefHeight="306.0" prefWidth="593.0">
-      
-                                                                                                   <columns>
-      
-                                                                                                      <!-- ID -->
+  
+                                                                                                         <columns>
+  
+                                                                                                            <!-- ID -->
                         <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
-      
-                                                                                                      <!-- NOMBRE -->
+  
+                                                                                                            <!-- NOMBRE -->
                         <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="130.0" text="nombre" />
-      
-                                                                                                      <!-- PRECIO -->
+  
+                                                                                                            <!-- PRECIO -->
                         <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="100.0" text="precio" />
-      
-                                                                                                      <!-- STOCK -->
+  
+                                                                                                            <!-- STOCK -->
                         <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="80.0" text="stock" />
 
-                                                                                                      <!-- DESCRIPCION -->
+                                                                                                            <!-- DESCRIPCION -->
                         <TableColumn fx:id="tableColumnDescripcion" minWidth="0.0" prefWidth="160.0" text="descripción" />
-      
-                                                                                                   </columns>
-      
-                                                                                                </TableView>
-      
+  
+                                                                                                         </columns>
+  
+                                                                                                      </TableView>
+  
                   <Label layoutX="90.0" layoutY="31.0" text="Bienvenido!">
-      
+  
                      <font>
                         <Font name="Cambria Math" size="15.0" />
                      </font>
-      
+  
                   </Label>
                   <Button layoutX="129.0" layoutY="61.0" mnemonicParsing="false" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Eliminaar" />
                   <ImageView fitHeight="25.0" fitWidth="30.0" layoutX="97.0" layoutY="61.0" pickOnBounds="true" preserveRatio="true">
@@ -82,6 +83,11 @@
                         <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20201240.png" />
                      </image>
                   </ImageView>
+
+                  <!-- NUEVOS CAMPOS DE TEXTO Y BOTON PARA EDITAR -->
+                  <TextField fx:id="txtStock" layoutX="220.0" layoutY="61.0" prefWidth="70.0" promptText="Stock" />
+                  <TextField fx:id="txtDescripcion" layoutX="300.0" layoutY="61.0" prefWidth="170.0" promptText="Nueva descripción..." />
+                  <Button layoutX="480.0" layoutY="61.0" mnemonicParsing="false" onAction="#handleEditarProducto" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Guardar" />
 
                </children>
 
