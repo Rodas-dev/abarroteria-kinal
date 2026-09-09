@@ -21,4 +21,16 @@ public class DashboardService {
 
         return productos;
     }
+
+    public boolean actualizarStockYDescripcion(Producto producto) {
+        return productoRepository.actualizarStockYDescripcion(producto);
+    }
+
+    public boolean actualizarNombreYPrecio(Producto producto) {
+        return productoRepository.actualizarNombreYPrecio(producto);
+    }
+
+    public boolean eliminarProducto(String idProducto) {
+        return productoRepository.eliminar(idProducto);
+    }
 }

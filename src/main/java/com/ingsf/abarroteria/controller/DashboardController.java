@@ -36,6 +36,10 @@ public class DashboardController implements Initializable {
     private TextField txtStock;
     @FXML
     private TextField txtDescripcion;
+    @FXML
+    private TextField txtNombre;
+    @FXML
+    private TextField txtPrecio;
 
     public DashboardController(DashboardService dashboardService, SceneManager sceneManager){
         this.dashboardService = dashboardService;
@@ -51,6 +55,8 @@ public class DashboardController implements Initializable {
             if (newSelection != null) {
                 txtStock.setText(String.valueOf(newSelection.getStock()));
                 txtDescripcion.setText(newSelection.getDescripcion() != null ? newSelection.getDescripcion() : "");
+                txtNombre.setText(newSelection.getNombreProducto() != null ? newSelection.getNombreProducto() : "");
+                txtPrecio.setText(newSelection.getPrecio() != null ? newSelection.getPrecio().toString() : "");
             }
         });
     }   
@@ -94,9 +100,64 @@ public class DashboardController implements Initializable {
         }
     }
 
+    @FXML
+    private void handleEditarNombrePrecio() {
+        Producto productoSeleccionado = tableProducto.getSelectionModel().getSelectedItem();
+
+        if (productoSeleccionado != null) {
+            try {
+                String nuevoNombre = txtNombre.getText().trim();
+                BigDecimal nuevoPrecio = new BigDecimal(txtPrecio.getText().trim());
+
+                if (nuevoNombre.isEmpty()) {
+                    System.out.println("Por favor, ingresa un nombre válido.");
+                    return;
+                }
+
+                productoSeleccionado.setNombreProducto(nuevoNombre);
+                productoSeleccionado.setPrecio(nuevoPrecio);
+
+                boolean actualizado = productoRepository.actualizarNombreYPrecio(productoSeleccionado);
+
+                if (actualizado) {
+                    System.out.println("¡Nombre y precio actualizados con éxito!");
+                    handleLoadDataTableView();
+                    limpiarCampos();
+                } else {
+                    System.out.println("Error al actualizar en la base de datos.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Por favor, ingresa un precio válido.");
+            }
+        } else {
+            System.out.println("Por favor, selecciona un producto de la tabla.");
+        }
+    }
+
+    @FXML
+    private void handleEliminarProducto() {
+        Producto productoSeleccionado = tableProducto.getSelectionModel().getSelectedItem();
+
+        if (productoSeleccionado != null) {
+            boolean eliminado = productoRepository.eliminar(productoSeleccionado.getIdProducto());
+
+            if (eliminado) {
+                System.out.println("¡Producto eliminado con éxito!");
+                handleLoadDataTableView();
+                limpiarCampos();
+            } else {
+                System.out.println("Error al eliminar el producto en la base de datos.");
+            }
+        } else {
+            System.out.println("Por favor, selecciona un producto de la tabla.");
+        }
+    }
+
     private void limpiarCampos() {
         txtStock.clear();
         txtDescripcion.clear();
+        txtNombre.clear();
+        txtPrecio.clear();
         tableProducto.getSelectionModel().clearSelection();
     }
 }
