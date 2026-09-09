@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.RegisterController">
-    <stylesheets>
-        <URL value="@register.css" />
-    </stylesheets>
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/register.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.RegisterController">
    <children>
       <GridPane layoutX="1.0" layoutY="1.0" prefHeight="400.0" prefWidth="600.0">
         <columnConstraints>
@@ -27,19 +25,39 @@
          <children>
             <Pane prefHeight="400.0" prefWidth="416.0" GridPane.columnIndex="1">
                <children>
-                  <Label layoutX="156.0" layoutY="22.0" prefHeight="17.0" prefWidth="87.0" text="Bienvenido" />
+                  <Label layoutX="71.0" layoutY="22.0" prefHeight="17.0" prefWidth="87.0" text="Crear Cuenta" />
                   <Label layoutX="28.0" layoutY="64.0" text="Nombre" />
-                  <TextField fx:id="txtFieldNombre" layoutX="28.0" layoutY="88.0" prefHeight="25.0" prefWidth="261.0" />
+                  <TextField fx:id="txtFieldNombre" layoutX="28.0" layoutY="88.0" prefHeight="25.0" prefWidth="261.0" styleClass="text-field" stylesheets="@../css/register.css" />
                   <Label layoutX="27.0" layoutY="125.0" text="Apellido" />
-                  <TextField fx:id="txtFieldApellido" layoutX="30.0" layoutY="153.0" prefHeight="25.0" prefWidth="261.0" />
+                  <TextField fx:id="txtFieldApellido" layoutX="30.0" layoutY="153.0" prefHeight="25.0" prefWidth="261.0" styleClass="text-field" stylesheets="@../css/register.css" />
                   <Label layoutX="28.0" layoutY="192.0" prefHeight="17.0" prefWidth="173.0" text="Email" />
-                  <TextField fx:id="txtFieldEmail" layoutX="30.0" layoutY="220.0" prefHeight="25.0" prefWidth="261.0" />
+                  <TextField fx:id="txtFieldEmail" layoutX="30.0" layoutY="220.0" prefHeight="25.0" prefWidth="261.0" styleClass="text-field" stylesheets="@../css/register.css" />
                   <Label layoutX="28.0" layoutY="258.0" prefHeight="17.0" prefWidth="173.0" text="Contraseña" />
-                  <TextField fx:id="txtFieldPassword" layoutX="30.0" layoutY="283.0" prefHeight="25.0" prefWidth="261.0" />
+                  <TextField fx:id="txtFieldPassword" layoutX="30.0" layoutY="283.0" prefHeight="25.0" prefWidth="261.0" styleClass="text-field" stylesheets="@../css/register.css" />
                   <Label layoutX="28.0" layoutY="320.0" prefHeight="17.0" prefWidth="173.0" text="Confirmar contraseña" />
-                  <TextField fx:id="txtFieldConfirmarPassword" layoutX="30.0" layoutY="345.0" prefHeight="25.0" prefWidth="261.0" />
-                  <Button fx:id="btnRegistrar" layoutX="363.0" layoutY="141.0" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="25.0" prefWidth="80.0" text="Registrar" />
-                  <Button fx:id="btnVolver" layoutX="363.0" layoutY="180.0" mnemonicParsing="false" onAction="#handleVolver" prefHeight="25.0" prefWidth="80.0" text="Volver" />
+                  <TextField fx:id="txtFieldConfirmarPassword" layoutX="30.0" layoutY="345.0" prefHeight="25.0" prefWidth="261.0" styleClass="text-field" stylesheets="@../css/register.css" />
+                  <Button fx:id="btnRegistrar" layoutX="296.0" layoutY="288.0" mnemonicParsing="false" onAction="#handleRegistrar" prefHeight="25.0" prefWidth="80.0" styleClass="btn-primary" stylesheets="@../css/register.css" text="Registrar" />
+                  <Button fx:id="btnVolver" layoutX="424.0" layoutY="288.0" mnemonicParsing="false" onAction="#handleVolver" prefHeight="25.0" prefWidth="80.0" styleClass="btn-primary" stylesheets="@../css/register.css" text="Volver" />
+                  <ImageView fitHeight="48.0" fitWidth="44.0" layoutX="13.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20101015.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="150.0" fitWidth="182.0" layoutX="320.0" layoutY="91.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20203348.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="78.0" fitWidth="61.0" layoutX="306.0" layoutY="247.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20210615.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="43.0" fitWidth="61.0" layoutX="434.0" layoutY="245.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20211204.png" />
+                     </image>
+                  </ImageView>
                </children>
             </Pane>
          </children>

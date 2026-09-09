@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -11,65 +13,72 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/dashboard-view.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.DashboardController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/dashboard-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.DashboardController">
 
    <children>
 
-      <GridPane layoutX="1.0" prefHeight="400.0" prefWidth="600.0">
+      <GridPane prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/register.css">
 
          <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="195.0" minWidth="10.0" prefWidth="88.0" />
-
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="576.0" minWidth="10.0" prefWidth="512.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="453.59996032714844" minWidth="10.0" prefWidth="453.59996032714844" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="453.59996032714844" minWidth="10.0" prefWidth="453.59996032714844" />
          </columnConstraints>
 
          <rowConstraints>
-            <RowConstraints maxHeight="128.0" minHeight="0.0" prefHeight="24.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="128.0" minHeight="0.0" prefHeight="6.599989891052246" vgrow="SOMETIMES" />
 
-            <RowConstraints maxHeight="367.0" minHeight="10.0" prefHeight="363.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="383.3999979019165" minHeight="10.0" prefHeight="382.60001010894774" vgrow="SOMETIMES" />
 
             <RowConstraints maxHeight="75.0" minHeight="0.0" prefHeight="11.0" vgrow="SOMETIMES" />
          </rowConstraints>
 
          <children>
 
-            <!-- TABLA DE PRODUCTOS -->
-            <TableView fx:id="tableProducto" prefHeight="331.0" prefWidth="385.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-
-               <columns>
-
-                  <!-- ID -->
-                  <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
-
-                  <!-- NOMBRE -->
-                  <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="155.0" text="nombre" />
-
-                  <!-- PRECIO -->
-                  <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="154.0" text="precio" />
-
-                  <!-- STOCK -->
-                  <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="138.0" text="stock" />
-
-               </columns>
-
-            </TableView>
-
 
             <!-- PANEL IZQUIERDO -->
             <Pane prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
 
                <children>
-
-                  <Label layoutX="5.0" layoutY="5.0" text="Bienvenido!">
-
+                  <ImageView fitHeight="62.0" fitWidth="77.0" layoutX="24.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20200413.png" />
+                     </image>
+                  </ImageView>
+      
+                                                                                                <!-- TABLA DE PRODUCTOS -->
+                  <TableView fx:id="tableProducto" layoutX="3.0" layoutY="89.0" prefHeight="306.0" prefWidth="593.0">
+      
+                                                                                                   <columns>
+      
+                                                                                                      <!-- ID -->
+                        <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
+      
+                                                                                                      <!-- NOMBRE -->
+                        <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="155.0" text="nombre" />
+      
+                                                                                                      <!-- PRECIO -->
+                        <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="154.0" text="precio" />
+      
+                                                                                                      <!-- STOCK -->
+                        <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="138.0" text="stock" />
+      
+                                                                                                   </columns>
+      
+                                                                                                </TableView>
+      
+                  <Label layoutX="90.0" layoutY="31.0" text="Bienvenido!">
+      
                      <font>
                         <Font name="Cambria Math" size="15.0" />
                      </font>
-
+      
                   </Label>
-
-
-                  <Button layoutX="14.0" layoutY="325.0" mnemonicParsing="false" styleClass="btn-delete" stylesheets="@../css/button-style.css" text="Eliminar" textAlignment="CENTER" textFill="#f5f5f5" />
+                  <Button layoutX="129.0" layoutY="61.0" mnemonicParsing="false" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Eliminaar" />
+                  <ImageView fitHeight="25.0" fitWidth="30.0" layoutX="97.0" layoutY="61.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20201240.png" />
+                     </image>
+                  </ImageView>
 
                </children>
 

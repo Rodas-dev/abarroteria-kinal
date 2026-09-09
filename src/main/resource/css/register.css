@@ -1,7 +1,32 @@
-/*
- * Empty Stylesheet file.
- */
-
 .mainFxmlClass {
+    -fx-background-color: #f8f9fa; /* Un gris muy suave y limpio */
+}
 
+.btn-primary {
+    -fx-background-color: #e03131; /* Un rojo profesional para el botón */
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #c92a2a; /* Un rojo un poco más intenso al pasar el cursor */
+    /* Brillo sutil en tono rojo claro */
+    -fx-effect: dropshadow(gaussian, #ff8787, 12, 0.6, 0, 0);
+}
+
+/* Estilo general para todos los campos de texto */
+.text-field {
+    -fx-background-color: #f1f3f5;
+    -fx-background-radius: 4px;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 4px;
+    -fx-padding: 8px;
+}
+
+/* Efecto cuando haces clic o seleccionas un campo de texto (Focus) */
+.text-field:focused {
+    -fx-background-color: white;
+    -fx-border-color: #e03131; /* El borde se vuelve rojo */
+    /* El brillo alrededor del campo al seleccionarlo */
+    -fx-effect: dropshadow(gaussian, #ff8787, 10, 0.5, 0, 0);
 }
