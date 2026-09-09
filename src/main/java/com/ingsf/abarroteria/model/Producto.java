@@ -7,12 +7,17 @@ public class Producto {
     private String nombreProducto;
     private int stock;
     private BigDecimal precio;
+    private String descripcion;
 
-    public Producto(String idProducto, String nombreProducto, int stock, BigDecimal precio) {
+    public Producto() {
+    }
+
+    public Producto(String idProducto, String nombreProducto, int stock, BigDecimal precio, String descripcion) {
         this.idProducto = idProducto;
         this.nombreProducto = nombreProducto;
         this.stock = stock;
         this.precio = precio;
+        this.descripcion = descripcion;
     }
 
     public String getIdProducto() {
@@ -46,5 +51,12 @@ public class Producto {
     public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
-    
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
 }
