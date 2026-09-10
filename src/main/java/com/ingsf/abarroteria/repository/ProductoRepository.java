@@ -13,7 +13,7 @@ public class ProductoRepository {
 
     public ObservableList<Producto> findAll() {
 
-        String sql = "SELECT * FROM productos";
+        String sql = "SELECT * FROM producto";
 
         ObservableList<Producto> lista =
                 FXCollections.observableArrayList();
@@ -33,9 +33,9 @@ public class ProductoRepository {
                     new Producto(
                         rs.getString("id_producto"),
                         rs.getString("nombre_producto"),
-                        rs.getInt("stock"),
-                        rs.getBigDecimal("precio"),
-                        rs.getString("descripcion")
+                        rs.getInt("stock_producto"),
+                        rs.getBigDecimal("precio_producto"),
+                        rs.getString("descripcion_producto")
                     )
                 );
             }
@@ -60,7 +60,7 @@ public class ProductoRepository {
     }
 
     public boolean actualizarStockYDescripcion(Producto producto) {
-        String sql = "UPDATE productos SET stock = ?, descripcion = ? WHERE id_producto = ?";
+        String sql = "UPDATE producto SET stock_producto = ?, descripcion_producto = ? WHERE id_producto = ?";
 
         try (
             Connection conn = DataBaseConnection.getDataBaseConnection();
@@ -82,7 +82,7 @@ public class ProductoRepository {
     }
 
     public boolean actualizarNombreYPrecio(Producto producto) {
-        String sql = "UPDATE productos SET nombre_producto = ?, precio = ? WHERE id_producto = ?";
+        String sql = "UPDATE producto SET nombre_producto = ?, precio_producto = ? WHERE id_producto = ?";
 
         try (
             Connection conn = DataBaseConnection.getDataBaseConnection();
@@ -104,7 +104,7 @@ public class ProductoRepository {
     }
 
     public boolean eliminar(String idProducto) {
-        String sql = "DELETE FROM productos WHERE id_producto = ?";
+        String sql = "DELETE FROM producto WHERE id_producto = ?";
 
         try (
             Connection conn = DataBaseConnection.getDataBaseConnection();

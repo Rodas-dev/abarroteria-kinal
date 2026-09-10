@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -8,97 +9,168 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/dashboard-view.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.DashboardController">
+<AnchorPane prefHeight="650.0" prefWidth="1000.0" styleClass="fondo" stylesheets="@../css/dashboard-view.css" xmlns="http://javafx.com/javafx/21.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="main.java.com.ingsf.abarroteria.controller.DashboardController">
 
-   <children>
+    <children>
 
-      <GridPane prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" stylesheets="@../css/register.css">
+        <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="453.59996032714844" minWidth="10.0" prefWidth="453.59996032714844" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="453.59996032714844" minWidth="10.0" prefWidth="453.59996032714844" />
-         </columnConstraints>
+            <top>
+                <HBox alignment="CENTER_LEFT" prefHeight="80.0" styleClass="encabezado">
 
-         <rowConstraints>
-            <RowConstraints maxHeight="128.0" minHeight="0.0" prefHeight="6.599989891052246" vgrow="SOMETIMES" />
+                    <padding>
+                        <Insets left="25.0" right="25.0" />
+                    </padding>
 
-            <RowConstraints maxHeight="383.3999979019165" minHeight="10.0" prefHeight="382.60001010894774" vgrow="SOMETIMES" />
+                    <children>
 
-            <RowConstraints maxHeight="75.0" minHeight="0.0" prefHeight="11.0" vgrow="SOMETIMES" />
-         </rowConstraints>
+                        <ImageView fitHeight="55.0" fitWidth="65.0" preserveRatio="true">
 
-         <children>
+                            <image>
+                                <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20200413.png" />
+                            </image>
 
-            <Pane prefHeight="260.0" prefWidth="600.0" GridPane.rowIndex="1">
+                        </ImageView>
 
-               <children>
-                  <ImageView fitHeight="62.0" fitWidth="77.0" layoutX="24.0" layoutY="9.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20200413.png" />
-                     </image>
-                  </ImageView>
+                        <VBox spacing="3.0">
 
-                  <TableView fx:id="tableProducto" layoutX="3.0" layoutY="89.0" prefHeight="200.0" prefWidth="593.0">
+                            <HBox.margin>
+                                <Insets left="15.0" />
+                            </HBox.margin>
 
-                     <columns>
+                            <children>
 
-                        <TableColumn fx:id="tableColumnIdProducto" prefWidth="64.0" text="id" />
+                                <Label styleClass="titulo" text="ABARROTERÍA" />
 
-                        <TableColumn fx:id="tableColumnNombreProducto" minWidth="0.0" prefWidth="130.0" text="nombre" />
+                                <Label styleClass="subtitulo" text="Sistema de gestión de inventario" />
 
-                        <TableColumn fx:id="tableColumnPrecio" minWidth="0.0" prefWidth="100.0" text="precio" />
+                            </children>
 
-                        <TableColumn fx:id="tableColumnStock" minWidth="0.0" prefWidth="80.0" text="stock" />
+                        </VBox>
 
-                        <TableColumn fx:id="tableColumnDescripcion" minWidth="0.0" prefWidth="160.0" text="descripción" />
+                        <Region HBox.hgrow="ALWAYS" />
 
-                     </columns>
+                        <Label styleClass="bienvenido" text="Bienvenido" />
 
-                  </TableView>
+                    </children>
 
-                  <Label layoutX="90.0" layoutY="31.0" text="Bienvenido!">
+                </HBox>
+            </top>
 
-                     <font>
-                        <Font name="Cambria Math" size="15.0" />
-                     </font>
+            <center>
+                <VBox spacing="15.0" styleClass="contenido">
 
-                  </Label>
+                    <padding>
+                        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+                    </padding>
 
-                  <Button layoutX="129.0" layoutY="61.0" mnemonicParsing="false" onAction="#handleEliminarProducto" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Eliminar" />
-                  <ImageView fitHeight="25.0" fitWidth="30.0" layoutX="97.0" layoutY="61.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20201240.png" />
-                     </image>
-                  </ImageView>
+                    <children>
 
-                  <TextField fx:id="txtStock" layoutX="220.0" layoutY="61.0" prefWidth="70.0" promptText="Stock" />
-                  <TextField fx:id="txtDescripcion" layoutX="300.0" layoutY="61.0" prefWidth="170.0" promptText="Nueva descripción..." />
-                  <Button layoutX="480.0" layoutY="61.0" mnemonicParsing="false" onAction="#handleEditarProducto" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Guardar" />
+                        <VBox spacing="3.0">
 
-                  <Label layoutX="3.0" layoutY="310.0" text="Modificar nombre y precio:">
-                     <font>
-                        <Font name="Cambria Math" size="12.0" />
-                     </font>
-                  </Label>
+                            <children>
 
-                  <TextField fx:id="txtNombre" layoutX="3.0" layoutY="330.0" prefWidth="180.0" promptText="Nuevo nombre" />
-                  <TextField fx:id="txtPrecio" layoutX="190.0" layoutY="330.0" prefWidth="100.0" promptText="Nuevo precio" />
-                  <Button layoutX="300.0" layoutY="330.0" mnemonicParsing="false" onAction="#handleEditarNombrePrecio" styleClass="btn-primary" stylesheets="@../css/dashboard-view.css" text="Guardar Nombre/Precio" />
+                                <Label styleClass="titulo-seccion" text="Productos" />
 
-               </children>
+                                <Label styleClass="texto-seccion" text="Consulta y administra los productos de la abarrotería." />
 
-            </Pane>
+                            </children>
 
-         </children>
+                        </VBox>
 
-      </GridPane>
+                        <TableView fx:id="tableProducto" prefHeight="300.0" styleClass="tabla" VBox.vgrow="ALWAYS">
 
-   </children>
+                            <columns>
+
+                                <TableColumn fx:id="tableColumnIdProducto" prefWidth="70.0" text="ID" />
+
+                                <TableColumn fx:id="tableColumnNombreProducto" prefWidth="190.0" text="NOMBRE" />
+
+                                <TableColumn fx:id="tableColumnPrecio" prefWidth="120.0" text="PRECIO" />
+
+                                <TableColumn fx:id="tableColumnStock" prefWidth="100.0" text="STOCK" />
+
+                                <TableColumn fx:id="tableColumnDescripcion" prefWidth="350.0" text="DESCRIPCIÓN" />
+
+                            </columns>
+
+                        </TableView>
+
+                        <VBox spacing="10.0" styleClass="tarjeta">
+
+                            <children>
+
+                                <Label styleClass="titulo-tarjeta" text="Administrar inventario" />
+
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                                    <children>
+                              <ImageView fitHeight="35.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../imagenes/Captura%20de%20pantalla%202026-09-08%20201240.png" />
+                                 </image>
+                              </ImageView>
+            
+                                        <Button onAction="#handleEliminarProducto" prefHeight="35.0" prefWidth="143.0" styleClass="boton-eliminar" text="Eliminar" />
+
+                                        <TextField fx:id="txtStock" prefHeight="37.0" prefWidth="259.0" promptText="Nuevo stock" styleClass="campo" />
+
+                                        <TextField fx:id="txtDescripcion" prefWidth="300.0" promptText="Nueva descripción" styleClass="campo" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Button onAction="#handleEditarProducto" prefHeight="35.0" prefWidth="133.0" styleClass="boton-guardar" text="Guardar" />
+
+                                    </children>
+
+                                </HBox>
+
+                            </children>
+
+                        </VBox>
+
+                        <VBox spacing="10.0" styleClass="tarjeta">
+
+                            <children>
+
+                                <Label styleClass="titulo-tarjeta" text="Modificar nombre y precio" />
+
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+
+                                    <children>
+
+                                        <TextField fx:id="txtNombre" prefWidth="280.0" promptText="Nuevo nombre" styleClass="campo" />
+
+                                        <TextField fx:id="txtPrecio" prefWidth="140.0" promptText="Nuevo precio" styleClass="campo" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Button onAction="#handleEditarNombrePrecio" styleClass="boton-editar" text="Guardar cambios" />
+
+                                    </children>
+
+                                </HBox>
+
+                            </children>
+
+                        </VBox>
+
+                    </children>
+
+                </VBox>
+            </center>
+
+            <bottom>
+                <HBox alignment="CENTER" prefHeight="35.0" styleClass="pie" />
+            </bottom>
+
+        </BorderPane>
+
+    </children>
 
 </AnchorPane>

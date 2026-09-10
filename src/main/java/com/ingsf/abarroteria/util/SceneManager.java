@@ -87,7 +87,7 @@ public class SceneManager {
         });
 
         Parent root = loader.load();
-        Scene scene = new Scene(root, 600, 600);
+        Scene scene = new Scene(root, 900, 900);
         stage.setScene(scene);
         stage.centerOnScreen();
         stage.show();
