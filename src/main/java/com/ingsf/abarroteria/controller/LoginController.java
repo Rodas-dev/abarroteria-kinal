@@ -15,6 +15,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.util.Duration;
+import main.java.com.ingsf.abarroteria.dto.request.LoginDTORequest;
+import main.java.com.ingsf.abarroteria.dto.response.LoginDTOResponse;
 import main.java.com.ingsf.abarroteria.service.AuthService;
 import main.java.com.ingsf.abarroteria.util.SceneManager;
 
@@ -52,6 +54,41 @@ public class LoginController implements Initializable {
 
     @FXML
     public void handleLogin() {
+
+        LoginDTOResponse response;
+
+        try {
+
+            LoginDTORequest request = new LoginDTORequest(
+                    txtFieldEmail.getText(),
+                    txtFieldPassword.getText()
+            );
+
+            response = authService.login(request);
+
+        } catch (Exception ex) {
+
+            sceneManager.showAlertlnfo(
+                    "Error",
+                    "No se pudo iniciar sesión",
+                    ex.getMessage(),
+                    javafx.scene.control.Alert.AlertType.ERROR
+            );
+
+            return;
+        }
+
+        if (response == null) {
+
+            sceneManager.showAlertlnfo(
+                    "Error",
+                    "Credenciales incorrectas",
+                    "El correo o la contraseña no son correctos.",
+                    javafx.scene.control.Alert.AlertType.ERROR
+            );
+
+            return;
+        }
 
         btnIniciarSesion.setDisable(true);
         btnRegistrar.setDisable(true);

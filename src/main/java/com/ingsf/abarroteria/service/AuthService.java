@@ -23,15 +23,15 @@ public class AuthService {
         }else if(request.getEmail().isEmpty() || request.getPassword().isEmpty()){
             throw new RuntimeException("No puedes dejar compos en blanco");
         }
-        LoginDTOResponse response = authRepository.findUserByEmail(request);
-        if(response.getContrasenaHash() == null){
-            throw new RuntimeException("No se ha podido concretar la operación.");
-        }else{
-            if(BCrypt.checkpw(request.getPassword(), response.getContrasenaHash())){
-                return response; 
-            }
-        }
-        return null;
+       LoginDTOResponse response = authRepository.findUserByEmail(request);
+              if(response == null || response.getContrasenaHash() == null){
+               throw new RuntimeException("No se ha podido concretar la operación.");
+      }else{
+             if(BCrypt.checkpw(request.getPassword(), response.getContrasenaHash())){
+        return response; 
+    }
+}
+return null;
     }
 
     public RegisterDTOResponse registrar(RegisterDTORequest request) {
